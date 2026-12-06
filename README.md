@@ -22,7 +22,6 @@ I find and fix real bugs in open-source projects — reproduced, regression-test
 
 ## 🛡️ Focus areas
 
-- **Post-quantum cryptography (PQC) readiness** — inventorying quantum-vulnerable crypto and migration planning
 - **Security tooling** — bug hunting in scanners, collectors, and inventory platforms
 - **Infrastructure plumbing** — Docker, Kubernetes, Linux networking
 
