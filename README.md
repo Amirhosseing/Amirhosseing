@@ -18,14 +18,3 @@ I find and fix real bugs in open-source projects — reproduced, regression-test
 ## 🧰 Toolbox
 
 `Go` · `Python` · `TypeScript` · `Docker` · `Kubernetes` · `Linux` · `Git`
-
----
-
-<div align="center">
-  <a href="https://github.com/Amirhosseing">
-    <img height="150" src="https://github-readme-stats.vercel.app/api?username=Amirhosseing&show_icons=true&rank_icon=github&hide_border=true" alt="GitHub stats" />
-  </a>
-  <a href="https://github.com/Amirhosseing">
-    <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Amirhosseing&layout=compact&hide_border=true&langs_count=8" alt="Top languages" />
-  </a>
-</div>
