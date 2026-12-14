@@ -1,6 +1,5 @@
 <div align="center">
 
-# Amirhossein Ghasemi
 
 **Security tooling · attack surface management · Go / Python / TypeScript**
 
