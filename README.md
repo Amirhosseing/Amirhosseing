@@ -1,12 +1,14 @@
 <div align="center">
 
+**Security tooling · configuration preflight · attack surface management**
 
-**Security tooling · attack surface management · Go / Python / TypeScript**
+**Go / Python / TypeScript**
 
-I build reconnaissance and security automation, and contribute upstream fixes to the
-projects I use — reproduced first, regression-tested, and shipped as focused pull requests.
+I build security tooling for self-hosted stacks and attack surface management, and
+contribute upstream fixes to the projects I use — reproduced first, regression-tested,
+and shipped as focused pull requests.
 
-[Featured project](#featured-project) · [Merged contributions](#selected-merged-contributions) · [Open pull requests](#open-pull-requests)
+[Featured projects](#featured-projects) · [Merged contributions](#selected-merged-contributions) · [Open pull requests](#open-pull-requests)
 
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -21,20 +23,24 @@ projects I use — reproduced first, regression-tested, and shipped as focused p
 
 ## Focus
 
+- **Configuration security** — runtime-aware preflight checks that catch self-hosted services refusing to start or running with weak secrets.
 - **Attack surface management** — asset discovery, DNS/TLS/HTTP fingerprinting, and evidence-backed findings.
-- **Security automation** — scanners, CI security workflows, and the glue that makes them usable.
-- **Upstream maintenance** — fixing real bugs in the security and developer tools I depend on.
+- **Security automation & upstream maintenance** — scanners, CI security workflows, and fixes in the tools I depend on.
 
-## Selected merged contributions
+## Featured projects
 
-| Project | Contribution |
-|:--|:--|
-| **[AFFiNE](https://github.com/toeverything/AFFiNE)** | [#16057](https://github.com/toeverything/AFFiNE/pull/16057) fixed self-referencing database backlinks and `databaseName` parsing; [#16062](https://github.com/toeverything/AFFiNE/pull/16062) released a transient document reference in `ensureDocLoaded` |
-| **[Goiabada](https://github.com/leodip/goiabada)** | [#1164](https://github.com/leodip/goiabada/pull/1164) enforced the client-secret policy during first-start bootstrap, so seeding, recovery, and the Admin API share one rule |
-| **[secureflow](https://github.com/clubpay/secureflow)** | [#29](https://github.com/clubpay/secureflow/pull/29) stopped secret and input expansion inside `run:` scripts in reusable security workflows |
-| **[ARTEX](https://github.com/BaaRai/ARTEX)** | [#847](https://github.com/BaaRai/ARTEX/pull/847) pinned task DNS servers on the egress proxy; [#906](https://github.com/BaaRai/ARTEX/pull/906) resolved sandbox container-name conflicts; [#996](https://github.com/BaaRai/ARTEX/pull/996) added an operator waiver for goals |
+### [preflight](https://github.com/Amirhosseing/preflight) · [GitHub Marketplace](https://github.com/marketplace/actions/preflight-security-config)
 
-## Featured project
+Runtime-aware configuration preflight for self-hosted security stacks. It validates
+configuration against the rules a product applies at startup and on write, catching
+values that look valid but make the service fail or run with a guessable secret. Ships
+11 adapters and 95 checks for projects including Vaultwarden, Keycloak, Authelia,
+Vault/OpenBao, oauth2-proxy, Trivy, Falco, CrowdSec, Tetragon, and Goiabada, with
+text/JSON/SARIF/JUnit/Markdown output, expiring baselines, a CLI, and a Docker-based
+GitHub Action. An accompanying [preflight-demo](https://github.com/Amirhosseing/preflight-demo)
+repository contains intentionally misconfigured stacks for exercising the checks.
+
+`Go` · `CLI` · `GitHub Action` · `SARIF` · `Docker` · `MIT`
 
 ### [recon-pipeline](https://github.com/Amirhosseing/recon-pipeline)
 
@@ -46,20 +52,33 @@ resumable scans, Telegram alerts, and optional LLM-assisted triage.
 
 `Python` · `Flask` · `MongoDB` · `Docker` · `Nuclei` · `WebSockets`
 
+## Selected merged contributions
+
+| Project | Contribution |
+|:--|:--|
+| **[AFFiNE](https://github.com/toeverything/AFFiNE)** | [#16057](https://github.com/toeverything/AFFiNE/pull/16057) fixed self-referencing database backlinks and `databaseName` parsing; [#16062](https://github.com/toeverything/AFFiNE/pull/16062) released a transient document reference in `ensureDocLoaded` |
+| **[Goiabada](https://github.com/leodip/goiabada)** | [#1164](https://github.com/leodip/goiabada/pull/1164) enforced the client-secret policy during first-start bootstrap; [#1181](https://github.com/leodip/goiabada/pull/1181) applied the same rule at Admin Console startup |
+| **[secureflow](https://github.com/clubpay/secureflow)** | [#29](https://github.com/clubpay/secureflow/pull/29) stopped secret and input expansion inside `run:` scripts in reusable security workflows |
+| **[ARTEX](https://github.com/BaaRai/ARTEX)** | [#847](https://github.com/BaaRai/ARTEX/pull/847) pinned task DNS servers on the egress proxy; [#906](https://github.com/BaaRai/ARTEX/pull/906) resolved sandbox container-name conflicts; [#996](https://github.com/BaaRai/ARTEX/pull/996) added an operator waiver for goals; [#1450](https://github.com/BaaRai/ARTEX/pull/1450) approved operator test-asset scope rows |
+| **[Tetragon](https://github.com/cilium/tetragon)** | [#6267](https://github.com/cilium/tetragon/pull/6267) rejected negative and overflowing sizes in `pkg/strutils`, closing a startup panic path |
+
 ## Open pull requests
 
-Current work across cloud, runtime, and application security:
+Current work across cloud/IaC, runtime, supply-chain, and application security:
 
 - **[Checkov](https://github.com/bridgecrewio/checkov/pull/7930)** — CKV_AWS_334 must read the ECS `privileged` field, not the non-existent `privilege` key.
 - **[Tetragon](https://github.com/cilium/tetragon/pull/6269)** — replace an unparseable pid file instead of blocking startup.
 - **[Kata Containers](https://github.com/kata-containers/kata-containers/pull/14690)** — copy Firecracker block-device cache options through the runtime.
 - **[Gitleaks](https://github.com/gitleaks/gitleaks/pull/2430)** — reject multiple paths for the `dir` command instead of silently ignoring one.
-- **[Goiabada](https://github.com/leodip/goiabada/pull/1181)** — apply the client-secret rule at startup.
+- **[Grype](https://github.com/anchore/grype/pull/4019)** — treat a missing pacman epoch as zero.
+- **[OpenSSF Scorecard](https://github.com/ossf/scorecard/pull/5561)** — observe cancellation and close response bodies in the CII retry client.
+
+[All open pull requests →](https://github.com/search?q=is%3Apr+author%3AAmirhosseing+is%3Aopen&type=pullrequests)
 
 ## Toolbox
 
 - **Languages** — Go, Python, TypeScript, SQL
-- **Security** — Nuclei, Nmap, httpx, subfinder, TLS/HTTP fingerprinting, OAuth2 / OIDC
+- **Security** — configuration preflight, attack surface management, IaC/secret scanning, runtime security, OAuth2 / OIDC
 - **Platform** — Linux, Docker, Kubernetes, GitHub Actions, PostgreSQL, MongoDB
 
 ## How I work
@@ -70,5 +89,5 @@ the pull request. That is the standard I hold my own tools to as well.
 ---
 
 <div align="center">
-  <sub>Open to collaboration on security tooling, attack surface management, and developer-facing security.</sub>
+  <sub>Open to collaboration on security tooling, configuration security, attack surface management, and developer-facing security.</sub>
 </div>
