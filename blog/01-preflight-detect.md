@@ -16,6 +16,8 @@ Preflight Detect normalizes agent logs into a canonical event model and runs beh
 
 The latest addition is the **OCSF export**: `scan --out ocsf` maps each finding to an OCSF Detection Finding (`class_uid` 2004) with standard severity IDs, deterministic finding UIDs, evidence data and an `unmapped` block for rule ID, tags, references and false-positive notes. That makes the output consumable by OCSF-aware pipelines without throwing away the detection-engineering context.
 
+v0.3.0 adds two more telemetry inputs. `scan report.json --format agentir` ingests an AgentIR investigation report (`agentir.report/v1`) and replays its reconstructed DFIR timeline against Preflight Detect rules — an AgentIR timeline with an SSH key read followed by outbound network triggers `PD-008` on replay. `--format otlp` ingests OTLP JSON trace and log exports: GenAI semantic-convention spans become canonical prompt/model/tool/command/file/network/MCP events, and log records are mapped through the generic normalizer. Both formats are auto-detected from file contents.
+
 ## The part that matters: the fixture harness
 
 The repository ships **18 fixtures**: 13 attack traces and 5 benign ones. `preflight-detect test` replays every fixture, compares the triggered rule IDs with the expected set, and fails on missing **or** unexpected findings.
@@ -51,4 +53,4 @@ go build -o bin/preflight-detect ./cmd/preflight-detect
 ./bin/preflight-detect scan ./fixtures/attacks --out ocsf --output findings.ocsf.json --fail-on none
 ```
 
-Release `v0.2.0` includes cross-platform archives and checksums on the [releases page](https://github.com/Amirhosseing/preflight-detect/releases). If you maintain agent telemetry pipelines, contributions of new harness normalizers and benign near-miss traces are the most useful next step.
+Release `v0.3.0` includes cross-platform archives and checksums on the [releases page](https://github.com/Amirhosseing/preflight-detect/releases). If you maintain agent telemetry pipelines, contributions of new harness normalizers and benign near-miss traces are the most useful next step.

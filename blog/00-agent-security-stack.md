@@ -47,4 +47,4 @@ Each repository has a quick start, a synthetic demo, and a release with prebuilt
 - https://github.com/Amirhosseing/agentir
 - https://github.com/Amirhosseing/mcpmap
 
-One integration already ships: `aig build --mcpmap inventory.json` imports MCPMap inventories as external MCP servers, tools, A2A agents and OAuth metadata nodes (`mcpmap-`-prefixed so they are never silently merged with internal nodes). If you work on agent security, detection engineering, CI/cloud identity or DFIR, I would value feedback on the next loop: exporting AgentIR timelines/cases as normalized telemetry for Preflight Detect replay.
+Two integrations already ship: `aig build --mcpmap inventory.json` imports MCPMap inventories as external MCP servers, tools, A2A agents and OAuth metadata nodes (`mcpmap-`-prefixed so they are never silently merged with internal nodes), and `preflight-detect scan report.json --format agentir` replays AgentIR report timelines (plus OTLP JSON trace/log exports via `--format otlp`) against the detection catalog. Remaining gaps include live read-only cloud collectors, a Cursor SQLite parser, legacy MCP SSE transport, and signed MCPMap inventories.
