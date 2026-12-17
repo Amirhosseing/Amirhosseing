@@ -42,6 +42,17 @@ cypher-shell -f aig.cypher
 
 The script is deterministic and idempotent: `MERGE` for every node with typed labels, relationships with upper-snake-case types, usage-event nodes, node/edge properties, proper string escaping, and sorted output for clean diffs. On the demo it emits 44 node merges, 56 relationship merges and 7 usage-event nodes. `--format json` re-emits the canonical snapshot. Both formats accept `--public-key`/`--sig`.
 
+## New: import external MCPMap inventories
+
+v0.3.0 adds `aig build --mcpmap inventory.json` for MCPMap's `mcpmap.inventory/v1` format. External MCP servers and their discovered tools (with read-only/destructive hints and `exposes` edges), A2A agents (skills, security schemes) and OAuth metadata resources are added to the graph. Assets MCPMap observed reachable are marked `internet_exposed`; candidates stay unexposed. Imported nodes use `mcpmap-`-prefixed IDs so an external endpoint named "docs" is never silently merged with an internal `mcp:docs` node.
+
+```sh
+aig build --github examples/demo/github.json --aws examples/demo/aws.json \
+  --mcpmap ../mcpmap/inventory.json --generated-at 2026-12-17T00:00:00Z -o snapshot.json
+```
+
+This is an inventory bridge, not automatic correlation: cross-linking external endpoints to internal agents, roles or resources needs additional evidence and is the next integration step.
+
 ## What it does not do
 
 - No live cloud API calls: exports are the trust boundary.
@@ -59,4 +70,4 @@ go build -o bin/aig ./cmd/aig
 ./bin/aig export examples/demo/snapshot.json --format cypher --output aig.cypher
 ```
 
-Repository: https://github.com/Amirhosseing/agent-identity-graph (release `v0.2.0`, Apache-2.0).
+Repository: https://github.com/Amirhosseing/agent-identity-graph (release `v0.3.0`, Apache-2.0).
