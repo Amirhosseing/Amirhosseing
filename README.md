@@ -1,12 +1,12 @@
 <div align="center">
 
-**Security tooling · configuration preflight · AI-agent & MCP security**
+**Security tooling · AI-agent & MCP security · configuration preflight**
 
 **Go / Python / TypeScript**
 
-I build configuration preflight and security tooling for self-hosted stacks, AI coding
-agents, and attack surface management, and contribute upstream fixes to the projects I
-use — reproduced first, regression-tested, and shipped as focused pull requests.
+I build security tooling for AI agents, MCP servers, self-hosted stacks, and attack
+surface management, and contribute upstream fixes to the projects I use — reproduced
+first, regression-tested, and shipped as focused pull requests.
 
 [Featured projects](#featured-projects) · [Merged contributions](#selected-merged-contributions) · [Open pull requests](#open-pull-requests)
 
@@ -23,38 +23,23 @@ use — reproduced first, regression-tested, and shipped as focused pull request
 
 ## Focus
 
-- **Configuration security** — runtime-aware preflight checks for self-hosted services and offline preflight for AI coding agents and MCP servers.
+- **AI-agent & MCP security** — config preflight, external attack surface discovery, behavioral detection, identity/privilege graphs, and DFIR.
+- **Configuration security** — runtime-aware preflight checks for self-hosted security stacks.
 - **Attack surface management** — asset discovery, DNS/TLS/HTTP fingerprinting, and evidence-backed findings.
-- **Security automation & upstream maintenance** — scanners, CI security workflows, and fixes in the tools I depend on.
+- **Upstream maintenance** — fixes in the security and developer tools I depend on.
 
 ## Featured projects
 
-### [agent-preflight](https://github.com/Amirhosseing/agent-preflight) · [Docs](https://amirhosseing.github.io/agent-preflight/) · [GitHub Marketplace](https://github.com/marketplace/actions/agent-preflight-security)
+| Project | Description |
+|:--|:--|
+| **[agent-preflight](https://github.com/Amirhosseing/agent-preflight)** · [Docs](https://amirhosseing.github.io/agent-preflight/) · [Marketplace](https://github.com/marketplace/actions/agent-preflight-security)<br>`Go` `CLI` `GitHub Action` `MCP` | Offline config preflight for AI coding agents and MCP servers. 20 rules for dangerous launch and permission settings, unsafe MCP transports, literal credentials, overbroad filesystem access, and supply-chain risks — with no server execution and no network access. |
+| **[preflight](https://github.com/Amirhosseing/preflight)** · [Docs](https://amirhosseing.github.io/preflight/) · [Marketplace](https://github.com/marketplace/actions/preflight-security-config)<br>`Go` `CLI` `GitHub Action` `SARIF` | Runtime-aware configuration preflight for self-hosted security stacks: 14 adapters and 121 checks across Vaultwarden, Keycloak, Authelia, Vault/OpenBao, authentik, Dex, Zitadel, oauth2-proxy, Trivy, Falco, CrowdSec, Tetragon, and Goiabada. |
+| **[mcpmap](https://github.com/Amirhosseing/mcpmap)**<br>`Go` `ASM` `MCP` `A2A` | Passive-first external attack surface discovery for MCP, A2A, and AI-agent endpoints. Authorization-gated, read-only probes, baseline inventory, and exposure findings with an auditable request log. |
+| **[preflight-detect](https://github.com/Amirhosseing/preflight-detect)**<br>`Go` `Detection-as-code` `MITRE ATT&CK` | Offline detection-as-code for AI-agent telemetry. 25 behavioral detections, 18 fixtures at 100% rule coverage, and reports mapped to MITRE ATT&CK and MITRE ATLAS. |
+| **[agent-identity-graph](https://github.com/Amirhosseing/agent-identity-graph)**<br>`Go` `OPA` `Graph` | Offline identity and privilege graph across AI agents, MCP servers, credentials, CI workflows, cloud roles, and resources — 10 path queries with Ed25519-signed snapshots. |
+| **[agentir](https://github.com/Amirhosseing/agentir)**<br>`Go` `DFIR` | Offline DFIR and evidence reconstruction for AI coding agents — SHA-256 evidence vault, custody log, timeline reconstruction, and 14 forensic detections across Claude Code, Codex, OpenCode, and Gemini CLI. |
 
-Offline configuration preflight for AI coding agents and MCP servers. It checks Claude
-Code, Claude Desktop, Cursor, VS Code, Codex, Gemini CLI, Cline/Windsurf, Zed, Continue,
-Kiro, Amazon Q, Roo Code, and OpenCode for dangerous launch and permission settings,
-unsafe MCP transports, literal credentials, overbroad filesystem access, and supply-chain
-risks — without starting a server, executing a hook, or making a network request. Ships
-20 rules with text, JSON, SARIF, Markdown, Code Climate, CSV, and HTML output, a
-zero-execution CI gate, and a companion
-[agent-preflight-demo](https://github.com/Amirhosseing/agent-preflight-demo).
-
-`Go` · `CLI` · `GitHub Action` · `MCP` · `SARIF` · `MIT`
-
-### [preflight](https://github.com/Amirhosseing/preflight) · [GitHub Marketplace](https://github.com/marketplace/actions/preflight-security-config)
-
-Runtime-aware configuration preflight for self-hosted security stacks. It validates
-configuration against the rules a product applies at startup and on write, catching
-values that look valid but make the service fail or run with a guessable secret. Ships
-14 adapters and 121 checks for projects including Vaultwarden, Keycloak, Authelia,
-Vault/OpenBao, oauth2-proxy, authentik, Dex, Zitadel, Trivy, Falco, CrowdSec, Tetragon,
-and Goiabada, with text/JSON/SARIF/JUnit/Markdown output, expiring baselines, a CLI, and
-a Docker-based GitHub Action. An accompanying
-[preflight-demo](https://github.com/Amirhosseing/preflight-demo) repository contains
-intentionally misconfigured stacks for exercising the checks.
-
-`Go` · `CLI` · `GitHub Action` · `SARIF` · `Docker` · `MIT`
+Companion demos: [agent-preflight-demo](https://github.com/Amirhosseing/agent-preflight-demo) · [preflight-demo](https://github.com/Amirhosseing/preflight-demo)
 
 ### [recon-pipeline](https://github.com/Amirhosseing/recon-pipeline)
 
@@ -74,7 +59,7 @@ resumable scans, Telegram alerts, and optional LLM-assisted triage.
 | **[Goiabada](https://github.com/leodip/goiabada)** | [#1164](https://github.com/leodip/goiabada/pull/1164) enforced the client-secret policy during first-start bootstrap; [#1181](https://github.com/leodip/goiabada/pull/1181) applied the same rule at Admin Console startup |
 | **[secureflow](https://github.com/clubpay/secureflow)** | [#29](https://github.com/clubpay/secureflow/pull/29) stopped secret and input expansion inside `run:` scripts in reusable security workflows |
 | **[ExtensionShield](https://github.com/ExtensionShield/ExtensionShield)** | [#402](https://github.com/ExtensionShield/ExtensionShield/pull/402) bounded streamed chrome-stats.com packages that omit `Content-Length` and removed partial files when the cap is exceeded |
-| **[ARTEX](https://github.com/BaaRai/ARTEX)** | [#847](https://github.com/BaaRai/ARTEX/pull/847) pinned task DNS servers on the egress proxy; [#906](https://github.com/BaaRai/ARTEX/pull/906) resolved sandbox container-name conflicts; [#996](https://github.com/BaaRai/ARTEX/pull/996) added an operator waiver for goals; [#1450](https://github.com/BaaRai/ARTEX/pull/1450) approved operator test-asset scope rows |
+| **[ARTEX](https://github.com/BaaRai/ARTEX)** | [#847](https://github.com/BaaRai/ARTEX/pull/847) pinned task DNS servers on the egress proxy; [#906](https://github.com/BaaRai/ARTEX/pull/906) resolved sandbox container-name conflicts; [#996](https://github.com/BaaRai/ARTEX/pull/996) added an operator waiver for goals; [#1450](https://github.com/BaaRai/ARTEX/pull/1450) approved operator test-asset scope rows; [#1563](https://github.com/BaaRai/ARTEX/pull/1563) quieted canceled proxy request stack dumps |
 | **[Tetragon](https://github.com/cilium/tetragon)** | [#6267](https://github.com/cilium/tetragon/pull/6267) rejected negative and overflowing sizes in `pkg/strutils`, closing a startup panic path |
 
 ## Open pull requests
@@ -86,7 +71,8 @@ Current work across cloud/IaC, runtime, supply-chain, and application security:
 - **[Kata Containers](https://github.com/kata-containers/kata-containers/pull/14690)** — copy Firecracker block-device cache options through the runtime; [#14689](https://github.com/kata-containers/kata-containers/pull/14689) fixes byte and word writes to PCI config space.
 - **[Gitleaks](https://github.com/gitleaks/gitleaks/pull/2430)** — reject multiple paths for the `dir` command instead of silently ignoring one.
 - **[Grype](https://github.com/anchore/grype/pull/4019)** — treat a missing pacman epoch as zero.
-- **[ARTEX](https://github.com/BaaRai/ARTEX/pull/1563)** — stop canceled and timed-out proxy requests from emitting error-level stack dumps.
+- **[secureflow](https://github.com/clubpay/secureflow/pull/31)** — fail loudly when DefectDojo or Slack errors instead of alerting zeros.
+- **[ScopeSentry](https://github.com/Autumn-27/ScopeSentry)** — [#351](https://github.com/Autumn-27/ScopeSentry/pull/351) makes Go 1.24 builds and `go test ./...` pass; [#352](https://github.com/Autumn-27/ScopeSentry/pull/352) prevents an infinite loop in `GenerateIPRange`; [#353](https://github.com/Autumn-27/ScopeSentry/pull/353) adds CI build/test on pushes and pull requests.
 
 [All open pull requests →](https://github.com/search?q=is%3Apr+author%3AAmirhosseing+is%3Aopen&type=pullrequests)
 
@@ -104,5 +90,5 @@ the pull request. That is the standard I hold my own tools to as well.
 ---
 
 <div align="center">
-  <sub>Open to collaboration on security tooling, configuration preflight, AI-agent security, attack surface management, and developer-facing security.</sub>
+  <sub>Open to collaboration on security tooling, AI-agent security, configuration preflight, attack surface management, and developer-facing security.</sub>
 </div>
