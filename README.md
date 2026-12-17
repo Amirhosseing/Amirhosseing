@@ -23,19 +23,21 @@ first, regression-tested, and shipped as focused pull requests.
 
 ## Focus
 
-- **AI-agent & MCP security** — config preflight, external attack surface discovery, behavioral detection, identity/privilege graphs, and DFIR.
+- **AI-agent & MCP security** — config preflight, CI-to-cloud OIDC trust analysis, external attack surface discovery, behavioral detection, identity/privilege graphs, and DFIR.
 - **Configuration security** — runtime-aware preflight checks for self-hosted security stacks.
+- **CI/CD & cloud identity** — mapping GitHub Actions OIDC trust into AWS IAM, role chains and least-privilege fixes.
 - **Attack surface management** — asset discovery, DNS/TLS/HTTP fingerprinting, and evidence-backed findings.
 - **Upstream maintenance** — fixes in the security and developer tools I depend on.
 
 ## Agent Security Stack
 
-Six open-source tools covering the lifecycle of an AI-agent incident:
+Seven open-source tools covering the lifecycle of an AI-agent incident, from configuration and CI identity to external exposure:
 
 | Layer | Project | What it does |
 |---|---|---|
 | **Prevent** | **[preflight](https://github.com/Amirhosseing/preflight)** | Runtime-aware config preflight for 14 self-hosted security products (121 checks) |
 | **Prevent** | **[agent-preflight](https://github.com/Amirhosseing/agent-preflight)** | Offline, zero-execution preflight for AI coding agents and MCP configuration (20 rules) |
+| **Prevent (CI→cloud)** | **[trustgate](https://github.com/Amirhosseing/trustgate)** | Offline CI-to-cloud OIDC identity trust auditor for GitHub Actions + AWS IAM (10 checks, trust-policy diffs, SARIF) |
 | **Detect** | **[preflight-detect](https://github.com/Amirhosseing/preflight-detect)** | Testable detections and fixture replay for agent/MCP telemetry (25 rules, 100% fixture coverage) |
 | **Map identity** | **[agent-identity-graph](https://github.com/Amirhosseing/agent-identity-graph)** | Blast-radius graph from agents to credentials, roles and resources (10 path queries) |
 | **Respond** | **[agentir](https://github.com/Amirhosseing/agentir)** | Offline DFIR, hashed evidence vault and timeline reconstruction (14 detections) |
@@ -49,6 +51,7 @@ Each project ships tests, CI, a synthetic demo that exercises every built-in rul
 |:--|:--|
 | **[agent-preflight](https://github.com/Amirhosseing/agent-preflight)** · [Docs](https://amirhosseing.github.io/agent-preflight/) · [Marketplace](https://github.com/marketplace/actions/agent-preflight-security)<br>`Go` `CLI` `GitHub Action` `MCP` | Offline config preflight for AI coding agents and MCP servers. 20 rules for dangerous launch and permission settings, unsafe MCP transports, literal credentials, overbroad filesystem access, and supply-chain risks — with no server execution and no network access. |
 | **[preflight](https://github.com/Amirhosseing/preflight)** · [Docs](https://amirhosseing.github.io/preflight/) · [Marketplace](https://github.com/marketplace/actions/preflight-security-config)<br>`Go` `CLI` `GitHub Action` `SARIF` | Runtime-aware configuration preflight for self-hosted security stacks: 14 adapters and 121 checks across Vaultwarden, Keycloak, Authelia, Vault/OpenBao, authentik, Dex, Zitadel, oauth2-proxy, Trivy, Falco, CrowdSec, Tetragon, and Goiabada. |
+| **[trustgate](https://github.com/Amirhosseing/trustgate)**<br>`Go` `OIDC` `AWS IAM` `GitHub Actions` `SARIF` | Offline CI-to-cloud OIDC identity trust auditor. Joins GitHub Actions workflows with Terraform HCL and CloudFormation AWS IAM, proves workflow → subject → role reachability, role chains and cross-account trust with 10 checks and explainable paths, and generates least-privilege trust-policy diffs plus a composite GitHub Action. No cloud credentials or network access required. |
 | **[mcpmap](https://github.com/Amirhosseing/mcpmap)**<br>`Go` `ASM` `MCP` `A2A` | Passive-first external attack surface discovery for MCP, A2A, and AI-agent endpoints. Authorization-gated, read-only probes, baseline inventory, and exposure findings with an auditable request log. |
 | **[preflight-detect](https://github.com/Amirhosseing/preflight-detect)**<br>`Go` `Detection-as-code` `MITRE ATT&CK` | Offline detection-as-code for AI-agent telemetry. 25 behavioral detections, 18 fixtures at 100% rule coverage, and reports mapped to MITRE ATT&CK and MITRE ATLAS. |
 | **[agent-identity-graph](https://github.com/Amirhosseing/agent-identity-graph)**<br>`Go` `OPA` `Graph` | Offline identity and privilege graph across AI agents, MCP servers, credentials, CI workflows, cloud roles, and resources — 10 path queries with Ed25519-signed snapshots. |
@@ -94,7 +97,7 @@ Current work across cloud/IaC, runtime, supply-chain, and application security:
 ## Toolbox
 
 - **Languages** — Go, Python, TypeScript, SQL
-- **Security** — configuration preflight, AI-agent & MCP security, attack surface management, IaC/secret scanning, runtime security, OAuth2 / OIDC
+- **Security** — configuration preflight, AI-agent & MCP security, CI-to-cloud OIDC trust, attack surface management, IaC/secret scanning, runtime security, OAuth2 / OIDC
 - **Platform** — Linux, Docker, Kubernetes, GitHub Actions, PostgreSQL, MongoDB
 
 ## How I work
