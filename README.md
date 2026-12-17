@@ -28,6 +28,21 @@ first, regression-tested, and shipped as focused pull requests.
 - **Attack surface management** — asset discovery, DNS/TLS/HTTP fingerprinting, and evidence-backed findings.
 - **Upstream maintenance** — fixes in the security and developer tools I depend on.
 
+## Agent Security Stack
+
+Six open-source tools covering the lifecycle of an AI-agent incident:
+
+| Layer | Project | What it does |
+|---|---|---|
+| **Prevent** | **[preflight](https://github.com/Amirhosseing/preflight)** | Runtime-aware config preflight for 14 self-hosted security products (121 checks) |
+| **Prevent** | **[agent-preflight](https://github.com/Amirhosseing/agent-preflight)** | Offline, zero-execution preflight for AI coding agents and MCP configuration (20 rules) |
+| **Detect** | **[preflight-detect](https://github.com/Amirhosseing/preflight-detect)** | Testable detections and fixture replay for agent/MCP telemetry (25 rules, 100% fixture coverage) |
+| **Map identity** | **[agent-identity-graph](https://github.com/Amirhosseing/agent-identity-graph)** | Blast-radius graph from agents to credentials, roles and resources (10 path queries) |
+| **Respond** | **[agentir](https://github.com/Amirhosseing/agentir)** | Offline DFIR, hashed evidence vault and timeline reconstruction (14 detections) |
+| **External ASM** | **[mcpmap](https://github.com/Amirhosseing/mcpmap)** | Authorized, passive-first discovery of MCP, A2A and OAuth endpoints (8 rules, audited probes) |
+
+Each project ships tests, CI, a synthetic demo that exercises every built-in rule/query, and a documented safety model.
+
 ## Featured projects
 
 | Project | Description |
