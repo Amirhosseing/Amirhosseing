@@ -43,7 +43,7 @@ Seven open-source tools covering the lifecycle of an AI-agent incident, from con
 | **Respond** | **[agentir](https://github.com/Amirhosseing/agentir)** | Offline DFIR, hashed evidence vault and timeline reconstruction (14 detections) |
 | **External ASM** | **[mcpmap](https://github.com/Amirhosseing/mcpmap)** | Authorized, passive-first discovery of MCP, A2A and OAuth endpoints (8 rules, audited probes) |
 
-Each project ships tests, CI, a synthetic demo that exercises every built-in rule/query, and a documented safety model.
+Each project ships tests, CI, a synthetic demo that exercises every built-in rule/query, and a documented safety model. Technical launch drafts and deep dives live in [`blog/`](blog/).
 
 ## Featured projects
 

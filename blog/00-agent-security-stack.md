@@ -1,0 +1,50 @@
+# Seven tools for the lifecycle of an AI-agent security incident
+
+AI-agent security is usually discussed one layer at a time: prompt injection, MCP configuration, telemetry, cloud identity, forensics. In practice an incident crosses all of them. A misconfigured agent writes a secret to a log, a CI workflow assumes a role through a wildcard OIDC trust, an external MCP endpoint nobody inventoried answers unauthenticated, and the responder has to reconstruct which agent did what from four different harness formats.
+
+I have been building an open-source stack around that full path. Every tool is offline-first and read-only by default, ships synthetic fixtures, and documents its safety boundary. Here is how the seven projects fit together.
+
+## The stack
+
+| Layer | Project | What it answers | Verified demo facts |
+|---|---|---|---|
+| Prevent (config) | [preflight](https://github.com/Amirhosseing/preflight) | Will this self-hosted security stack start and run securely? | 14 adapters, 121 checks |
+| Prevent (agents) | [agent-preflight](https://github.com/Amirhosseing/agent-preflight) | Is this AI-coding-agent and MCP configuration safe before anything runs? | 20 rules, 15 config formats |
+| Prevent (CI→cloud) | [trustgate](https://github.com/Amirhosseing/trustgate) | Which workflow can assume which AWS role, and what is the least-privilege fix? | 10 checks, doctor 10/10 |
+| Detect | [preflight-detect](https://github.com/Amirhosseing/preflight-detect) | Do these normalized agent traces match tested detections? | 25 rules, 18 fixtures, 100% fixture coverage |
+| Map identity | [agent-identity-graph](https://github.com/Amirhosseing/agent-identity-graph) | How can an agent or credential reach admin, secrets or production? | 10 path queries, 44 nodes/56 edges demo |
+| Respond | [agentir](https://github.com/Amirhosseing/agentir) | What did the agent actually do, and is the evidence intact? | 14 detections, 48-event demo, 14/14 coverage |
+| External ASM | [mcpmap](https://github.com/Amirhosseing/mcpmap) | What MCP, A2A and OAuth endpoints exist outside, within authorized scope? | 8 rules, offline plan: 10 candidate assets, 0 requests |
+
+All seven are Go CLIs with cross-platform tests and CI. All share the same rules of engagement:
+
+- **Offline or read-only by default.** No cloud credentials are required. `mcpmap` active probing needs double opt-in; `trustgate` scans local workflows and IaC without network access.
+- **Evidence over assertions.** Fixtures and demo cases are checked by `doctor` commands; findings carry paths and evidence.
+- **Explicit limits.** Every README says what the tool does not prove.
+
+## A worked path across the tools
+
+1. **Before running an agent**, `agent-preflight` checks the local MCP and agent configuration without executing anything. `preflight` does the same for the self-hosted security services around it.
+2. **Before trusting CI**, `trustgate` joins GitHub Actions workflows with Terraform/CloudFormation IAM. In the `fork-pr-admin` example it finds a `pull_request_target` job that can assume an administrator role (`TG-003` + `TG-010`, both critical), explains the path, and generates a scoped trust-policy diff.
+3. **At runtime or during review**, `preflight-detect` replays attack and benign agent traces against 25 detections. The included fixtures prove every rule fires on its attack case and fires nothing on the benign set.
+4. **During investigation**, `agent-identity-graph` turns exported GitHub/AWS/Kubernetes/usage data into a graph: in the demo, 10/10 path queries produce 22 explained findings, and snapshots can be Ed25519-signed. `aig export --format cypher` now emits an idempotent Neo4j script.
+5. **When something happens**, `agentir collect` hashes evidence into a custody-logged vault, `verify` fails closed on tampering, and `analyze` reconstructs a cross-harness timeline with 14 forensic detections. `analyze --out jsonl` exports the redacted timeline for SIEM ingestion.
+6. **Outside the perimeter**, `mcpmap` starts with an authorization-scoped plan. Its offline demo produces 10 candidate assets for two discovered hosts with zero requests; active mode is read-only MCP `initialize` + paginated `tools/list`, A2A/OAuth metadata and TLS/HTTP fingerprinting, with rate limits and an audit log.
+
+## What is deliberately not claimed
+
+These tools are not an EDR, a cloud CSPM, or a replacement for zizmor, IAM Access Analyzer, or a full DFIR platform. Heuristic detections and path queries are investigative leads. Identity evaluation omits SCPs, permission boundaries and several AWS condition keys. `mcpmap` findings are exposure leads, not proof a tool is callable. Each project documents its own limits and roadmap.
+
+## Try them
+
+Each repository has a quick start, a synthetic demo, and a release with prebuilt binaries:
+
+- https://github.com/Amirhosseing/preflight
+- https://github.com/Amirhosseing/agent-preflight
+- https://github.com/Amirhosseing/trustgate
+- https://github.com/Amirhosseing/preflight-detect
+- https://github.com/Amirhosseing/agent-identity-graph
+- https://github.com/Amirhosseing/agentir
+- https://github.com/Amirhosseing/mcpmap
+
+If you work on agent security, detection engineering, CI/cloud identity or DFIR, I would value feedback on which integration would help most: importing MCPMap inventories into the identity graph, or exporting AgentIR cases as normalized telemetry for Preflight Detect replay.
