@@ -52,13 +52,15 @@ agentir analyze cases/laptop-01 --public-key agentir-public.pem --fail-on high
 
 `sign` writes a detached `manifest.json.sig` with key ID, signing time, manifest SHA-256 and an Ed25519 signature over the raw manifest bytes. `verify --public-key` fails on a changed manifest, wrong key, unsupported schema or invalid signature; `analyze --public-key` refuses the case and records `signature_verified`/`signature` in its JSON report. The custody log itself is not signed yet.
 
+v0.5.0 adds two more harness parsers and OCSF output (v0.4.0): a read-only Cursor `state.vscdb` SQLite parser (immutable mode, chat/composer `ItemTable` rows only, logs and other tables untouched), a GitHub Copilot CLI parser (`~/.copilot/session-state/events.jsonl`, wrapped and SDK-style exports), and `agentir analyze --out ocsf` for OCSF 1.3 Detection Finding export.
+
 AgentIR timelines can also be replayed by Preflight Detect: export `agentir analyze ... --out json` and run `preflight-detect scan report.json --format agentir` to apply detection rules across the reconstructed timeline.
 
 ## Limits
 
 - Parsers are tolerant of format changes but skip unrecognized lines; warnings and `--out json` show what was reconstructed.
 - Redaction is regex-based, not a DLP guarantee. Treat reports and vaults as sensitive.
-- Manual collection is supported with `--source`/`--format`, but there is no Copilot parser, Cursor SQLite reader, live acquisition or memory/disk imaging yet.
+- Cursor parsing covers `state.vscdb` `ItemTable` chat/composer rows only; Cursor logs, `cli.json`, terminal history and non-chat tables are not parsed. Copilot parsing covers CLI event streams and SDK-style message arrays, not VS Code extension logs. There is no live acquisition or memory/disk imaging yet.
 - Manifests can be signed with Ed25519; the custody log itself is not signed yet, and there is no encryption at rest.
 - Detections are heuristics; absence of findings is not proof of benign activity.
 
@@ -73,4 +75,4 @@ go build -o bin/agentir ./cmd/agentir
 ./bin/agentir analyze /tmp/agentir-demo --fail-on none
 ```
 
-Repository: https://github.com/Amirhosseing/agentir (release `v0.3.0`, Apache-2.0).
+Repository: https://github.com/Amirhosseing/agentir (release `v0.5.0`, Apache-2.0).

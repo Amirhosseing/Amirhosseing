@@ -53,4 +53,4 @@ go build -o bin/preflight-detect ./cmd/preflight-detect
 ./bin/preflight-detect scan ./fixtures/attacks --out ocsf --output findings.ocsf.json --fail-on none
 ```
 
-Release `v0.3.0` includes cross-platform archives and checksums on the [releases page](https://github.com/Amirhosseing/preflight-detect/releases). If you maintain agent telemetry pipelines, contributions of new harness normalizers and benign near-miss traces are the most useful next step.
+Release `v0.3.0` includes cross-platform archives and checksums on the [releases page](https://github.com/Amirhosseing/preflight-detect/releases). AgentIR report timelines (`--format agentir`) and OTLP JSON traces/logs (`--format otlp`) can also be replayed directly. If you maintain agent telemetry pipelines, contributions of new harness normalizers and benign near-miss traces are the most useful next step.

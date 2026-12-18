@@ -70,4 +70,6 @@ go build -o bin/aig ./cmd/aig
 ./bin/aig export examples/demo/snapshot.json --format cypher --output aig.cypher
 ```
 
-Repository: https://github.com/Amirhosseing/agent-identity-graph (release `v0.3.0`, Apache-2.0).
+v0.4.0 adds the first live read-only collector, `aig collect k8s` (GET-only requests to the Kubernetes API for ClusterRoles, Roles, bindings and ServiceAccounts; emits a `--k8s` export). v0.5.0 adds `aig export --sign-key PRIV` to write a detached Ed25519 signature (`aig.file-signature/v1`) for exported Cypher/JSON files. MCPMap assets whose URL exactly matches an internal MCP server/agent are now correlated onto that node automatically.
+
+Repository: https://github.com/Amirhosseing/agent-identity-graph (release `v0.5.0`, Apache-2.0).

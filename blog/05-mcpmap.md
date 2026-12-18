@@ -24,7 +24,7 @@ Active traffic needs double opt-in: `active_probing: true` **and** `--active`, a
 
 When active mode is enabled on an authorized engagement, the prober only sends:
 
-- MCP JSON-RPC `initialize` and `tools/list` (now following `nextCursor` for up to 5 pages, capped at 200 tools, with repeated-cursor and loop protection);
+- MCP JSON-RPC `initialize` and `tools/list` over Streamable HTTP (following `nextCursor` for up to 5 pages, capped at 200 tools, with repeated-cursor and loop protection), plus a legacy HTTP+SSE handshake (GET event stream → announced same-origin message endpoint → POST `initialize`/`tools/list`, with bounded reads and timeouts; scope `transport: auto|streamable|sse`, fallback only on 404/405/406);
 - A2A agent-card metadata GETs;
 - OAuth metadata GETs;
 - generic HTTP/TLS fingerprint GETs.
@@ -49,7 +49,7 @@ Reports come as text, JSON, Markdown and self-contained HTML; `mcpmap diff` comp
 ## Limits
 
 - Findings are exposure leads; unauthenticated `tools/list` does not mean tools are callable.
-- No CIDR sweeps, port scans, DNS brute force, legacy SSE transport handshake or auth bypass. No exploitation.
+- No CIDR sweeps, port scans, DNS brute force or auth bypass. No exploitation. Inventories and audit logs can be signed with detached Ed25519 signatures (`mcpmap keygen`/`sign`/`verify`), but scan/diff do not enforce signatures automatically and audit logs are not hash-chained.
 - `tools/list` pagination is bounded to 5 pages / 200 tools.
 - CT sources are third-party and rate-limited; fixture mode is deterministic.
 - You are responsible for having authorization before running active mode. When in doubt, stay in `plan` or `passive`.
@@ -63,4 +63,4 @@ go build -o bin/mcpmap ./cmd/mcpmap
   --passive-fixture examples/passive-fixture.json --out html --output plan.html
 ```
 
-Repository: https://github.com/Amirhosseing/mcpmap (release `v0.2.0`, Apache-2.0).
+Repository: https://github.com/Amirhosseing/mcpmap (release `v0.4.0`, Apache-2.0).
