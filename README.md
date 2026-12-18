@@ -31,7 +31,7 @@ first, regression-tested, and shipped as focused pull requests.
 
 ## Agent Security Stack
 
-Seven open-source tools covering the lifecycle of an AI-agent incident, from configuration and CI identity to external exposure:
+Eight open-source tools covering the lifecycle of an AI-agent incident, from configuration and CI identity to external exposure and a merged agent/MCP/skills catalog:
 
 | Layer | Project | What it does |
 |---|---|---|
@@ -42,6 +42,7 @@ Seven open-source tools covering the lifecycle of an AI-agent incident, from con
 | **Map identity** | **[agent-identity-graph](https://github.com/Amirhosseing/agent-identity-graph)** | Blast-radius graph from agents to credentials, roles and resources (10 path queries) |
 | **Respond** | **[agentir](https://github.com/Amirhosseing/agentir)** | Offline DFIR, hashed evidence vault and timeline reconstruction (14 detections) |
 | **External ASM** | **[mcpmap](https://github.com/Amirhosseing/mcpmap)** | Authorized, passive-first discovery of MCP, A2A and OAuth endpoints (8 rules, audited probes) |
+| **Catalog** | **[agent-catalog](https://github.com/Amirhosseing/agent-catalog)** | Persistent merged registry of agents, MCP servers and skills built from MCPMap, AIG and agent-preflight artifacts (query, export, diff) |
 
 Each project ships tests, CI, a synthetic demo that exercises every built-in rule/query, and a documented safety model. Technical launch drafts and deep dives live in [`blog/`](blog/).
 
@@ -53,6 +54,7 @@ Each project ships tests, CI, a synthetic demo that exercises every built-in rul
 | **[preflight](https://github.com/Amirhosseing/preflight)** · [Docs](https://amirhosseing.github.io/preflight/) · [Marketplace](https://github.com/marketplace/actions/preflight-security-config)<br>`Go` `CLI` `GitHub Action` `SARIF` | Runtime-aware configuration preflight for self-hosted security stacks: 14 adapters and 121 checks across Vaultwarden, Keycloak, Authelia, Vault/OpenBao, authentik, Dex, Zitadel, oauth2-proxy, Trivy, Falco, CrowdSec, Tetragon, and Goiabada. |
 | **[trustgate](https://github.com/Amirhosseing/trustgate)**<br>`Go` `OIDC` `AWS IAM` `GitHub Actions` `SARIF` | Offline CI-to-cloud OIDC identity trust auditor. Joins GitHub Actions workflows with Terraform HCL and CloudFormation AWS IAM, proves workflow → subject → role reachability, role chains and cross-account trust with 10 checks and explainable paths, and generates least-privilege trust-policy diffs plus a composite GitHub Action. No cloud credentials or network access required. |
 | **[mcpmap](https://github.com/Amirhosseing/mcpmap)**<br>`Go` `ASM` `MCP` `A2A` | Passive-first external attack surface discovery for MCP, A2A, and AI-agent endpoints. Authorization-gated, read-only probes, baseline inventory, and exposure findings with an auditable request log. |
+| **[agent-catalog](https://github.com/Amirhosseing/agent-catalog)**<br>`Go` `Catalog` `MCP` `Skills` | Offline, persistent registry of agents, MCP servers and skills. Imports MCPMap inventories, AIG snapshots and agent-preflight reports, merges by deterministic identity (URL-based cross-tool linking, observations, findings), and supports search, show, JSON/Markdown/CSV export and catalog diff. Zero third-party dependencies. |
 | **[preflight-detect](https://github.com/Amirhosseing/preflight-detect)**<br>`Go` `Detection-as-code` `MITRE ATT&CK` | Offline detection-as-code for AI-agent telemetry. 25 behavioral detections, 18 fixtures at 100% rule coverage, and reports mapped to MITRE ATT&CK and MITRE ATLAS. |
 | **[agent-identity-graph](https://github.com/Amirhosseing/agent-identity-graph)**<br>`Go` `OPA` `Graph` | Offline identity and privilege graph across AI agents, MCP servers, credentials, CI workflows, cloud roles, and resources — 10 path queries with Ed25519-signed snapshots. |
 | **[agentir](https://github.com/Amirhosseing/agentir)**<br>`Go` `DFIR` | Offline DFIR and evidence reconstruction for AI coding agents — SHA-256 evidence vault, custody log, timeline reconstruction, and 14 forensic detections across Claude Code, Codex, OpenCode, and Gemini CLI. |

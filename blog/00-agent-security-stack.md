@@ -1,4 +1,4 @@
-# Seven tools for the lifecycle of an AI-agent security incident
+# Eight tools for the lifecycle of an AI-agent security incident
 
 AI-agent security is usually discussed one layer at a time: prompt injection, MCP configuration, telemetry, cloud identity, forensics. In practice an incident crosses all of them. A misconfigured agent writes a secret to a log, a CI workflow assumes a role through a wildcard OIDC trust, an external MCP endpoint nobody inventoried answers unauthenticated, and the responder has to reconstruct which agent did what from four different harness formats.
 
@@ -15,6 +15,7 @@ I have been building an open-source stack around that full path. Every tool is o
 | Map identity | [agent-identity-graph](https://github.com/Amirhosseing/agent-identity-graph) | How can an agent or credential reach admin, secrets or production? | 10 path queries, 44 nodes/56 edges demo |
 | Respond | [agentir](https://github.com/Amirhosseing/agentir) | What did the agent actually do, and is the evidence intact? | 14 detections, 48-event demo, 14/14 coverage |
 | External ASM | [mcpmap](https://github.com/Amirhosseing/mcpmap) | What MCP, A2A and OAuth endpoints exist outside, within authorized scope? | 8 rules, offline plan: 10 candidate assets, 0 requests |
+| Catalog | [agent-catalog](https://github.com/Amirhosseing/agent-catalog) | Which agents, MCP servers and skills do we have, merged across MCPMap, AIG and agent-preflight artifacts? | doctor: 2 agents/2 MCP/2 skills, 15/15 checks, idempotent re-import |
 
 All seven are Go CLIs with cross-platform tests and CI. All share the same rules of engagement:
 
@@ -29,7 +30,8 @@ All seven are Go CLIs with cross-platform tests and CI. All share the same rules
 3. **At runtime or during review**, `preflight-detect` replays attack and benign agent traces against 25 detections. The included fixtures prove every rule fires on its attack case and fires nothing on the benign set.
 4. **During investigation**, `agent-identity-graph` turns exported GitHub/AWS/Kubernetes/usage data into a graph: in the demo, 10/10 path queries produce 22 explained findings, and snapshots can be Ed25519-signed. `aig export --format cypher` now emits an idempotent Neo4j script.
 5. **When something happens**, `agentir collect` hashes evidence into a custody-logged vault, `verify` fails closed on tampering, and `analyze` reconstructs a cross-harness timeline with 14 forensic detections. `analyze --out jsonl` exports the redacted timeline for SIEM ingestion.
-6. **Outside the perimeter**, `mcpmap` starts with an authorization-scoped plan. Its offline demo produces 10 candidate assets for two discovered hosts with zero requests; active mode is read-only MCP `initialize` + paginated `tools/list`, A2A/OAuth metadata and TLS/HTTP fingerprinting, with rate limits and an audit log.
+6. **Outside the perimeter**, `mcpmap` starts with an authorization-scoped plan. Its offline demo produces 10 candidate assets for two discovered hosts with zero requests; active mode is read-only MCP `initialize` + paginated `tools/list` (Streamable HTTP and legacy SSE), A2A/OAuth metadata and TLS/HTTP fingerprinting, with rate limits and an audit log.
+7. **Across all artifacts**, `agent-catalog` imports MCPMap inventories, AIG snapshots and agent-preflight reports into one persistent JSON registry of agents, MCP servers and skills. External entries merge across tools by URL, local entries by name/harness, skills by owner+name; observations and findings accumulate; `list`, `show`, `export` and `diff` make the merged catalog queryable and versionable.
 
 ## What is deliberately not claimed
 
@@ -47,4 +49,4 @@ Each repository has a quick start, a synthetic demo, and a release with prebuilt
 - https://github.com/Amirhosseing/agentir
 - https://github.com/Amirhosseing/mcpmap
 
-Two integrations already ship: `aig build --mcpmap inventory.json` imports MCPMap inventories as external MCP servers, tools, A2A agents and OAuth metadata nodes (`mcpmap-`-prefixed so they are never silently merged with internal nodes), and `preflight-detect scan report.json --format agentir` replays AgentIR report timelines (plus OTLP JSON trace/log exports via `--format otlp`) against the detection catalog. Since then: AIG added a live read-only Kubernetes collector and URL-based MCPMap correlation, AgentIR added a read-only Cursor SQLite parser, a Copilot parser, OCSF export and Ed25519 manifest signing, Preflight Detect added AgentIR/OTLP ingestion and OCSF export, and MCPMap added legacy SSE transport plus detached Ed25519 file signing. Remaining gaps include live read-only AWS/GitHub collectors, signed custody logs, hash-chained audit logs, and a dedicated catalog.
+The artifacts flow together: `aig build --mcpmap inventory.json` imports MCPMap inventories as external MCP servers, tools, A2A agents and OAuth metadata nodes (exact-URL entries correlate onto internal nodes), `agent-catalog import` merges MCPMap inventories, AIG snapshots and agent-preflight reports into one agents/MCP/skills catalog, and `preflight-detect scan report.json --format agentir` replays AgentIR report timelines (plus OTLP JSON trace/log exports via `--format otlp`) against the detection catalog. Since then: AIG added a live read-only Kubernetes collector and URL-based MCPMap correlation, AgentIR added a read-only Cursor SQLite parser, a Copilot parser, OCSF export and Ed25519 manifest signing, Preflight Detect added AgentIR/OTLP ingestion and OCSF export, and MCPMap added legacy SSE transport plus detached Ed25519 file signing. Remaining gaps include live read-only AWS/GitHub collectors, signed custody logs, hash-chained audit logs, and a dedicated catalog.
