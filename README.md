@@ -31,10 +31,11 @@ first, regression-tested, and shipped as focused pull requests.
 
 ## Agent Security Stack
 
-Eight open-source tools covering the lifecycle of an AI-agent incident, from configuration and CI identity to external exposure and a merged agent/MCP/skills catalog:
+Eight open-source tools covering the lifecycle of an AI-agent incident, from configuration and CI identity to external exposure and a merged agent/MCP/skills catalog — available individually or through one versioned bundle, **[agentsec](https://github.com/Amirhosseing/agentsec)**:
 
 | Layer | Project | What it does |
 |---|---|---|
+| **Unified CLI** | **[agentsec](https://github.com/Amirhosseing/agentsec)** | One CLI and versioned bundle for the stack: tool passthrough with unchanged streams/exit codes, discovery, aggregated `doctor`, and multi-tool recipes |
 | **Prevent** | **[preflight](https://github.com/Amirhosseing/preflight)** | Runtime-aware config preflight for 14 self-hosted security products (121 checks) |
 | **Prevent** | **[agent-preflight](https://github.com/Amirhosseing/agent-preflight)** | Offline, zero-execution preflight for AI coding agents and MCP configuration (20 rules) |
 | **Prevent (CI→cloud)** | **[trustgate](https://github.com/Amirhosseing/trustgate)** | Offline CI-to-cloud OIDC identity trust auditor for GitHub Actions + AWS IAM (10 checks, trust-policy diffs, SARIF) |
@@ -50,6 +51,7 @@ Each project ships tests, CI, a synthetic demo that exercises every built-in rul
 
 | Project | Description |
 |:--|:--|
+| **[agentsec](https://github.com/Amirhosseing/agentsec)**<br>`Go` `CLI` `Bundle` `Orchestration` | One CLI and single versioned bundle for all eight tools. `agentsec <tool>` passes args, stdio and exit code through without a shell; `agentsec tools` shows resolved paths and versions; `agentsec doctor --require-all` runs every tool's offline self-test from the bundle; `agentsec run catalog|incident|validate-preflight` orchestrates cross-tool recipes. Zero third-party dependencies; each tool repository stays authoritative. |
 | **[agent-preflight](https://github.com/Amirhosseing/agent-preflight)** · [Docs](https://amirhosseing.github.io/agent-preflight/) · [Marketplace](https://github.com/marketplace/actions/agent-preflight-security)<br>`Go` `CLI` `GitHub Action` `MCP` | Offline config preflight for AI coding agents and MCP servers. 20 rules for dangerous launch and permission settings, unsafe MCP transports, literal credentials, overbroad filesystem access, and supply-chain risks — with no server execution and no network access. |
 | **[preflight](https://github.com/Amirhosseing/preflight)** · [Docs](https://amirhosseing.github.io/preflight/) · [Marketplace](https://github.com/marketplace/actions/preflight-security-config)<br>`Go` `CLI` `GitHub Action` `SARIF` | Runtime-aware configuration preflight for self-hosted security stacks: 14 adapters and 121 checks across Vaultwarden, Keycloak, Authelia, Vault/OpenBao, authentik, Dex, Zitadel, oauth2-proxy, Trivy, Falco, CrowdSec, Tetragon, and Goiabada. |
 | **[trustgate](https://github.com/Amirhosseing/trustgate)**<br>`Go` `OIDC` `AWS IAM` `GitHub Actions` `SARIF` | Offline CI-to-cloud OIDC identity trust auditor. Joins GitHub Actions workflows with Terraform HCL and CloudFormation AWS IAM, proves workflow → subject → role reachability, role chains and cross-account trust with 10 checks and explainable paths, and generates least-privilege trust-policy diffs plus a composite GitHub Action. No cloud credentials or network access required. |

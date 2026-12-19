@@ -4,7 +4,7 @@ Technical launch posts and deep dives for the Agent Security Stack. They are wri
 
 | File | Topic | Repository |
 |---|---|---|
-| [`00-agent-security-stack.md`](00-agent-security-stack.md) | The seven-project stack from configuration to external exposure | profile README |
+| [`00-agent-security-stack.md`](00-agent-security-stack.md) | The eight-project stack from configuration to external exposure, unified by AgentSec | profile README / [agentsec](https://github.com/Amirhosseing/agentsec) |
 | [`01-preflight-detect.md`](01-preflight-detect.md) | Testable detections and fixture replay for AI-agent telemetry | [preflight-detect](https://github.com/Amirhosseing/preflight-detect) |
 | [`02-trustgate.md`](02-trustgate.md) | From pull request to production privilege: auditing GitHub OIDC trust into AWS | [trustgate](https://github.com/Amirhosseing/trustgate) |
 | [`03-agent-identity-graph.md`](03-agent-identity-graph.md) | Who can your agent become? Mapping identity blast radius | [agent-identity-graph](https://github.com/Amirhosseing/agent-identity-graph) |
