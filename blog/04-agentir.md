@@ -75,4 +75,6 @@ go build -o bin/agentir ./cmd/agentir
 ./bin/agentir analyze /tmp/agentir-demo --fail-on none
 ```
 
-Repository: https://github.com/Amirhosseing/agentir (release `v0.5.0`, Apache-2.0).
+v0.6.0 adds OTel GenAI span/log ingestion (`--format otel`), Windows forensic inputs (PSReadLine `ConsoleHost_history.txt` and `wevtutil`/`Get-WinEvent` JSON or XML event logs), multi-machine case merge (`agentir merge`, with deduplication and custody entries) and client-side text/severity/agent/event filters in the offline HTML report. Sigma-lite and YARA-lite rule evaluation remain roadmap items.
+
+Repository: https://github.com/Amirhosseing/agentir (release `v0.6.0`, Apache-2.0).

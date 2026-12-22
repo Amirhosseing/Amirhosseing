@@ -72,4 +72,6 @@ go build -o bin/aig ./cmd/aig
 
 v0.4.0 adds the first live read-only collector, `aig collect k8s` (GET-only requests to the Kubernetes API for ClusterRoles, Roles, bindings and ServiceAccounts; emits a `--k8s` export). v0.5.0 adds `aig export --sign-key PRIV` to write a detached Ed25519 signature (`aig.file-signature/v1`) for exported Cypher/JSON files. MCPMap assets whose URL exactly matches an internal MCP server/agent are now correlated onto that node automatically.
 
-Repository: https://github.com/Amirhosseing/agent-identity-graph (release `v0.5.0`, Apache-2.0).
+v0.6.0 adds snapshot drift (`aig diff`, with `--fail-on-drift`/`--fail-on-risk` gates), unused-grant analysis (`AIG-011`, which raises the catalog to 11 path queries; the demo now reports 42 findings including 20 unused grants) and `aig least-privilege`, which emits deterministic Terraform/JSON proposals (scoping admin policies, pruning unused actions and removing unused grants). Live read-only AWS/GitHub collectors and multi-hop attribution remain roadmap items.
+
+Repository: https://github.com/Amirhosseing/agent-identity-graph (release `v0.6.0`, Apache-2.0).
