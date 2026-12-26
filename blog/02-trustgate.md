@@ -47,6 +47,6 @@ go build -o bin/trustgate ./cmd/trustgate
   --context examples/wildcard-sub/context.json
 ```
 
-Since the launch, v0.2.0 added Terraform variable/local resolution, CloudFormation `Fn::Sub` evaluation, same-repository reusable workflow resolution (with cycle detection), and `scan --baseline` with SARIF `partialFingerprints` so only new findings fail CI. Built-in policy profiles and `--changed-only` remain on the roadmap.
+Since the launch, v0.2.0 added Terraform variable/local resolution, CloudFormation `Fn::Sub` evaluation, same-repository reusable workflow resolution (with cycle detection), and `scan --baseline` with SARIF `partialFingerprints` so only new findings fail CI. v0.2.1 adds CycloneDX SBOMs, keyless cosign signatures, build-provenance attestations, a published JSON Schema (`schemas/`), CodeQL/Scorecard and Homebrew/Scoop/winget manifests. Built-in policy profiles and `--changed-only` remain on the roadmap.
 
-Repository: https://github.com/Amirhosseing/trustgate (release `v0.2.0`, Apache-2.0).
+Repository: https://github.com/Amirhosseing/trustgate (release `v0.2.1`, Apache-2.0).

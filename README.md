@@ -51,7 +51,7 @@ catalog — available individually or through the versioned
 producing `agentsec.report/v1` JSON or SARIF, a composite GitHub Action with
 build-provenance verification, an embedded web console, a distroless multi-arch Docker
 image, a built-in MCP server (13 allowlisted tools, 11 read-only), and a
-pinned-download/SBOM/provenance release pipeline. Each tool ships its own tests, CI,
+pinned-download/SBOM/provenance/cosign release pipeline. v0.8.0 adds policy-as-code scanning (`--policy` waivers with owner and expiry, per-path thresholds, inline annotations), Action v3 (baseline artifact on pull requests, `fail-on: auto`), web-console policy triage and scan-job diffs, `agentsec tui` and shell completions, and Homebrew/Scoop/winget manifests plus an MCP Registry `server.json`. Each tool ships its own tests, CI,
 synthetic demo, and documented safety model; launch drafts and deep dives live in
 [`blog/`](blog/).
 

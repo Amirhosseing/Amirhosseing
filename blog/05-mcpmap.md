@@ -63,6 +63,6 @@ go build -o bin/mcpmap ./cmd/mcpmap
   --passive-fixture examples/passive-fixture.json --out html --output plan.html
 ```
 
-v0.5.0 adds a hash-chained audit log (each JSONL entry carries `prev_hash` and `hash`; `mcpmap audit verify` pinpoints the first broken entry and supports `--expect-head`/`--expect-count`), deterministic `diff --out jsonl` events, and opt-in strict signature enforcement (`--require-signature` with `--public-key`) for baselines and signed inventories before any target traffic is sent.
+v0.5.0 adds a hash-chained audit log (each JSONL entry carries `prev_hash` and `hash`; `mcpmap audit verify` pinpoints the first broken entry and supports `--expect-head`/`--expect-count`), deterministic `diff --out jsonl` events, and opt-in strict signature enforcement (`--require-signature` with `--public-key`) for baselines and signed inventories before any target traffic is sent. v0.5.1 adds CycloneDX SBOMs, keyless cosign signatures, build-provenance attestations, a published JSON Schema (`schemas/mcpmap.inventory.v1.schema.json`), CodeQL/Scorecard and Homebrew/Scoop/winget manifests.
 
-Repository: https://github.com/Amirhosseing/mcpmap (release `v0.5.0`, Apache-2.0).
+Repository: https://github.com/Amirhosseing/mcpmap (release `v0.5.1`, Apache-2.0).
