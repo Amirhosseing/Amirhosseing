@@ -40,18 +40,18 @@ catalog — available individually or through the versioned
 | **Unified CLI** | **[agentsec](https://github.com/Amirhosseing/agentsec)** | One CLI and versioned bundle for the stack: unified scan, MCP server, web console, SARIF, and GitHub Action |
 | **Prevent** | **[preflight](https://github.com/Amirhosseing/preflight)** · [docs](https://amirhosseing.github.io/preflight/) · [marketplace](https://github.com/marketplace/actions/preflight-security-config) | Runtime-aware config preflight for 14 self-hosted security products (121 checks) |
 | **Prevent** | **[agent-preflight](https://github.com/Amirhosseing/agent-preflight)** · [docs](https://amirhosseing.github.io/agent-preflight/) · [marketplace](https://github.com/marketplace/actions/agent-preflight-security) | Zero-execution config preflight for AI coding agents and MCP servers (20 rules) |
-| **Prevent (CI→cloud)** | **[trustgate](https://github.com/Amirhosseing/trustgate)** | Offline OIDC identity-trust auditor for GitHub Actions and AWS IAM (10 checks) |
+| **Prevent (CI→cloud)** | **[trustgate](https://github.com/Amirhosseing/trustgate)** | Offline OIDC identity-trust auditor for GitHub Actions and AWS/GCP/Azure (13 checks) |
 | **Detect** | **[preflight-detect](https://github.com/Amirhosseing/preflight-detect)** | Detection-as-code and fixture replay for agent/MCP telemetry (25 rules) |
 | **Map identity** | **[agent-identity-graph](https://github.com/Amirhosseing/agent-identity-graph)** | Agent → credential → role → resource blast-radius graph (11 path queries) |
 | **Respond** | **[agentir](https://github.com/Amirhosseing/agentir)** | Offline DFIR, hashed evidence vault, and timeline reconstruction (14 detections) |
-| **External ASM** | **[mcpmap](https://github.com/Amirhosseing/mcpmap)** | Authorized, passive-first discovery of MCP, A2A, and OAuth endpoints (8 rules) |
+| **External ASM** | **[mcpmap](https://github.com/Amirhosseing/mcpmap)** | Authorized, passive-first discovery of MCP, A2A, and OAuth endpoints (10 rules) |
 | **Catalog** | **[agent-catalog](https://github.com/Amirhosseing/agent-catalog)** | Persistent merged catalog of agents, MCP servers, and skills |
 
 **agentsec** bundles the stack behind one versioned CLI: a unified offline `scan`
 producing `agentsec.report/v1` JSON or SARIF, a composite GitHub Action with
 build-provenance verification, an embedded web console, a distroless multi-arch Docker
 image, a built-in MCP server (13 allowlisted tools, 11 read-only), and a
-pinned-download/SBOM/provenance/cosign release pipeline. v0.8.0 adds policy-as-code scanning (`--policy` waivers with owner and expiry, per-path thresholds, inline annotations), Action v3 (baseline artifact on pull requests, `fail-on: auto`), web-console policy triage and scan-job diffs, `agentsec tui` and shell completions, and Homebrew/Scoop/winget manifests plus an MCP Registry `server.json`. Each tool ships its own tests, CI,
+pinned-download/SBOM/provenance/cosign release pipeline. v0.9.0 adds baseline lifecycle management, `fail-on: new`, baseline expiry metadata, inline waivers, Action v4 (baseline TTL, changed-only scans and merged SARIF), and baseline controls in the web console. The official MCP Registry entry is published as `io.github.Amirhosseing/agentsec`; Homebrew, Scoop and winget manifests are maintained in the repository. Each tool ships its own tests, CI,
 synthetic demo, and documented safety model; launch drafts and deep dives live in
 [`blog/`](blog/).
 
